@@ -1,99 +1,101 @@
-# Seatly — رزرو صندلی با رزرو اتمیک
+# Seatly — Atomic Seat Reservation
 
-یک مینی‌پروژهٔ کامل با **NestJS + TypeORM + SQLite** برای رزرو صندلی: ثبت‌نام و ورود،
-انتخاب صندلی روی نقشهٔ سالن، رزرو قطعی به نام کاربر و لغو رزرو.
+**English** · [فارسی](README.fa.md)
 
-هدف پروژه فقط CRUD نیست؛ مسئلهٔ اصلی این است که **دو نفر هم‌زمان یک صندلی را رزرو نکنند**
-و رزرو چندصندلی‌ای هیچ‌وقت «نصفه‌ونیمه» ثبت نشود.
+A complete mini project built with **NestJS + TypeORM + SQLite** for seat booking:
+sign up / log in, pick seats on a hall map, reserve them under your name, and cancel later.
 
-| نقشهٔ صندلی | رزروهای من | پنل مدیریت |
+This is not just CRUD. The core problem is making sure **two users never book the
+same seat**, and a multi-seat reservation is never saved half-way.
+
+| Seat map | My reservations | Admin panel |
 |---|---|---|
-| ![نقشهٔ صندلی](docs/seat-map.jpeg) | ![رزروهای من](docs/my-reservations.jpeg) | ![پنل مدیریت](docs/admin-panel.jpeg) |
+| ![Seat map](docs/seat-map.jpeg) | ![My reservations](docs/my-reservations.jpeg) | ![Admin panel](docs/admin-panel.jpeg) |
 
 ---
 
-## ✨ امکانات
+## ✨ Features
 
-- ثبت‌نام و ورود با ایمیل و رمز عبور (JWT + رمز هش‌شده با bcrypt)
-- نقش **ادمین** و پنل ساخت رویداد با تولید خودکار صندلی‌ها
-- انتخاب تاریخ و ساعت شروع با تقویم شمسی و منوهای کشویی روز / ماه / سال
-- نقشهٔ صندلی هر رویداد با وضعیت لحظه‌ای (آزاد / رزروشده)
-- رزرو یک تا شش صندلی در یک درخواست، **اتمیک و all-or-nothing**
-- جلوگیری از رزرو تکراری حتی زیر بار هم‌زمان
-- هدر `Idempotency-Key` برای مقاوم‌بودن در برابر دابل‌کلیک و retry
-- صفحهٔ «رزروهای من» و لغو رزرو با بررسی مالکیت
-- رویدادهای گذشته برای کاربران پنهان می‌شوند؛ ادمین همچنان آن‌ها را می‌بیند
-- دادهٔ دمو و حساب‌های آماده به‌صورت خودکار در اولین اجرا
-- Swagger روی `/docs`
-- تست واحد و e2e، از جمله تست هم‌زمانی با ۲۰ درخواست موازی
+- Email / password authentication with JWT and bcrypt-hashed passwords
+- **Admin** role and an event-creation panel with automatic seat generation
+- Jalali (Persian) start date/time picker with day / month / year dropdowns
+- Live seat map per event (available / reserved)
+- Reserve 1–6 seats per request, **atomic and all-or-nothing**
+- No double booking, even under concurrent load
+- `Idempotency-Key` support, so double clicks and retries are safe
+- "My reservations" page and ownership-checked cancellation
+- Past events are hidden from regular users; admins still see them
+- Automatic demo data and accounts on first run
+- Swagger at `/docs`
+- Unit and e2e tests, including a 20-parallel-request concurrency test
 
-## 🧱 پشتهٔ فناوری
+## 🧱 Tech stack
 
-| لایه | انتخاب |
+| Layer | Choice |
 |---|---|
-| فریم‌ورک | NestJS 11 |
+| Framework | NestJS 11 |
 | ORM | TypeORM 0.3 |
-| دیتابیس | SQLite (`better-sqlite3`) — بدون نصب سرویس |
-| احراز هویت | JWT + bcryptjs |
-| اعتبارسنجی | class-validator / class-transformer |
-| مستندات | Swagger |
-| تست | Jest + Supertest |
-| فرانت | HTML/CSS/JS خالص (بدون build) |
+| Database | SQLite (`better-sqlite3`) — no service to install |
+| Auth | JWT + bcryptjs |
+| Validation | class-validator / class-transformer |
+| API docs | Swagger |
+| Tests | Jest + Supertest |
+| Frontend | Plain HTML/CSS/JS (no build step) |
 
-## 🚀 اجرا
+## 🚀 Getting started
 
-پیش‌نیاز: **Node.js 20 یا بالاتر**. هیچ Postgres، Redis یا Dockerی لازم نیست.
+Prerequisite: **Node.js 20 or newer**. No Postgres, Redis, or Docker required.
 
 ```bash
 npm install
 npm run start:dev
 ```
 
-سپس باز کن: <http://localhost:3000>
+Then open <http://localhost:3000>.
 
-- مستندات API: <http://localhost:3000/docs>
-- سلامت سرویس: <http://localhost:3000/health>
+- API docs: <http://localhost:3000/docs>
+- Health check: <http://localhost:3000/health>
 
-در اولین اجرا، دیتابیس `data/seatly.db` ساخته می‌شود و سه رویداد، صندلی‌ها و
-حساب دمو به‌صورت خودکار seed می‌شوند.
+On first run, the database `data/seatly.db` is created and three events, their seats,
+and the demo accounts are seeded automatically.
 
-**حساب‌های آماده**
+**Demo accounts**
 
-| نقش | ایمیل | رمز عبور |
+| Role | Email | Password |
 |---|---|---|
-| کاربر | `demo@seatly.dev` | `demo1234` |
-| ادمین | `admin@seatly.dev` | `admin1234` |
+| User | `demo@seatly.dev` | `demo1234` |
+| Admin | `admin@seatly.dev` | `admin1234` |
 
-### دستورات
+### Scripts
 
 ```bash
-npm run start:dev   # اجرا با watch
-npm run build       # بیلد production
-npm run start:prod  # اجرای بیلد
-npm test            # تست واحد
-npm run test:e2e    # تست end-to-end
-npm run typecheck   # بررسی تایپ‌ها
-npm run db:reset    # پاک‌کردن دیتابیس و seed مجدد در اجرای بعدی
+npm run start:dev   # dev server with watch
+npm run build       # production build
+npm run start:prod  # run the build
+npm test            # unit tests
+npm run test:e2e    # end-to-end tests
+npm run typecheck   # TypeScript check
+npm run db:reset    # delete the SQLite data so the next run seeds again
 ```
 
-برای شروع از صفر، کافی است فایل `data/seatly.db` را پاک کنید تا دوباره seed شود.
+To start from scratch, run `npm run db:reset` (or delete `data/seatly.db`).
 
 ## 🔌 API
 
-| متد | مسیر | توضیح |
+| Method | Path | Description |
 |---|---|---|
-| `POST` | `/auth/register` | ثبت‌نام و دریافت توکن |
-| `POST` | `/auth/login` | ورود و دریافت توکن |
-| `GET` | `/auth/me` | کاربر فعلی |
-| `GET` | `/events` | لیست رویدادها + ظرفیت |
-| `GET` | `/events/:id/seats` | نقشهٔ صندلی و وضعیت‌ها |
-| `POST` | `/reservations` | رزرو صندلی‌ها (نیاز به Bearer) |
-| `GET` | `/reservations/me` | رزروهای من |
-| `DELETE` | `/reservations/:id` | لغو رزرو |
-| `POST` | `/admin/events` | ساخت رویداد + تولید صندلی‌ها (فقط ادمین) |
-| `GET` | `/admin/events` | همهٔ رویدادها، شامل گذشته (فقط ادمین) |
+| `POST` | `/auth/register` | Register and receive a token |
+| `POST` | `/auth/login` | Log in and receive a token |
+| `GET` | `/auth/me` | Current user |
+| `GET` | `/events` | Upcoming events + capacity |
+| `GET` | `/events/:id/seats` | Seat map and statuses |
+| `POST` | `/reservations` | Reserve seats (Bearer required) |
+| `GET` | `/reservations/me` | My reservations |
+| `DELETE` | `/reservations/:id` | Cancel a reservation |
+| `POST` | `/admin/events` | Create an event + generate seats (admin only) |
+| `GET` | `/admin/events` | All events, including past ones (admin only) |
 
-نمونهٔ رزرو:
+Example reservation:
 
 ```bash
 curl -X POST http://localhost:3000/reservations \
@@ -103,44 +105,45 @@ curl -X POST http://localhost:3000/reservations \
   -d '{
     "eventId": "EVENT_ID",
     "seatIds": ["SEAT_ID_1", "SEAT_ID_2"],
-    "attendeeName": "سارا محمدی"
+    "attendeeName": "Sara Mohammadi"
   }'
 ```
 
-اگر یکی از صندلی‌ها گرفته شده باشد:
+If one of the seats is already taken (messages are localized in Persian):
 
 ```json
 {
   "statusCode": 409,
-  "message": "بعضی از صندلی‌های انتخابی دیگر آزاد نیستند.",
+  "message": "Some of the selected seats are no longer available.",
   "takenSeats": ["A3", "A4"]
 }
 ```
 
-## 🕒 رویدادهای گذشته
+## 🕒 Past events
 
-وضعیت رویداد از `startsAt` مشتق می‌شود، پس نیازی به cron یا ستون وضعیت نیست و همیشه دقیق است.
+Event status is derived from `startsAt`, so there is no cron job or status column and it
+can never go stale.
 
-- `GET /events` فقط رویدادهای آینده را برمی‌گرداند.
-- `GET /events/:id/seats` برای رویداد گذشته `404` می‌دهد؛ یعنی برای کاربر وجود ندارد.
-- رزرو یا لغو رزرو بعد از شروع رویداد `409` می‌گیرد (چک داخل همان تراکنش).
-- `/admin/events` همهٔ رویدادها را با وضعیت `UPCOMING` یا `PAST` برمی‌گرداند.
-- رزروهای گذشته در «رزروهای من» می‌مانند، با بج «برگزار شده» و بدون دکمهٔ لغو.
+- `GET /events` returns upcoming events only.
+- `GET /events/:id/seats` returns `404` for a past event — it does not exist for users.
+- Booking or cancelling after an event has started returns `409` (checked inside the transaction).
+- `/admin/events` returns all events with a `UPCOMING` or `PAST` status.
+- Past reservations stay in "My reservations" with a "past" badge and no cancel button.
 
-## 🏗 معماری
+## 🏗 Architecture
 
 ```mermaid
 flowchart LR
-  B[مرورگر: HTML + fetch] -->|REST + JWT| A[NestJS API]
+  B[Browser: HTML + fetch] -->|REST + JWT| A[NestJS API]
   A --> Q[WriteQueue]
   Q --> T[(SQLite)]
   A --> S[SeedService]
   S --> T
 ```
 
-### رزرو اتمیک
+### Atomic booking
 
-رزرو در یک تراکنش و با **یک دستور UPDATE شرطی** انجام می‌شود:
+A reservation is made in one transaction with a **single conditional UPDATE**:
 
 ```sql
 BEGIN;
@@ -151,8 +154,8 @@ UPDATE seats
    AND event_id = :eventId
    AND status = 'AVAILABLE';
 
--- اگر تعداد ردیف‌های تغییرکرده با تعداد صندلی‌ها برابر نبود:
-ROLLBACK;  -- هیچ صندلی‌ای رزرو نمی‌شود (all-or-nothing)
+-- If affected rows != requested seat count:
+ROLLBACK;  -- nothing is reserved (all-or-nothing)
 
 INSERT INTO reservations (...) VALUES (...);
 INSERT INTO reservation_seats (...) VALUES (...);
@@ -160,35 +163,35 @@ INSERT INTO reservation_seats (...) VALUES (...);
 COMMIT;
 ```
 
-نتیجه: حتی اگر ۲۰ درخواست هم‌زمان برای یک صندلی برسد، تنها یک `UPDATE` شرط را
-پاس می‌کند و بقیه `409` می‌گیرند. این رفتار در تست e2e به‌صورت مستقیم assert شده است.
+So even if 20 requests hit the same seat at once, only one conditional `UPDATE` passes
+and the rest receive `409`. This is asserted directly in the e2e suite.
 
-### چرا `WriteQueue`؟
+### Why `WriteQueue`?
 
-SQLite فقط یک نویسنده دارد و TypeORM روی آن یک connection نگه می‌دارد. تراکنش‌های
-نوشتن از یک صف درون‌پروسه‌ای رد می‌شوند تا:
+SQLite has a single writer and TypeORM keeps one connection to it. Write transactions go
+through an in-process queue so that:
 
-1. خطای `cannot start a transaction within a transaction` رخ ندهد؛
-2. برندهٔ صندلی به‌صورت قطعی و قابل‌تکرار مشخص شود، نه بر اساس زمان‌بندی تصادفی.
+1. there is no `cannot start a transaction within a transaction` error;
+2. the seat winner is deterministic and reproducible, not a timing accident.
 
-این صف در `src/common/db/write-queue.ts` است و تست واحد مخصوص خودش را دارد.
+The queue lives in `src/common/db/write-queue.ts` and has its own unit test.
 
 ### Idempotency
 
-اگر کلاینت درخواست رزرو را با همان `Idempotency-Key` تکرار کند، پاسخ قبلی
-بازپخش می‌شود و رزرو دوم ساخته نمی‌شود. استفاده از همان کلید با بدنهٔ متفاوت
-`409` می‌دهد. پیاده‌سازی: `src/idempotency/`.
+If the client retries a reservation with the same `Idempotency-Key`, the previous response
+is replayed and no second reservation is created. Reusing the key with a different body
+returns `409`. Implementation: `src/idempotency/`.
 
-### امنیت
+### Security
 
-- رمزها با bcrypt هش می‌شوند؛ ایمیل یکتاست.
-- مسیرهای رزرو با `JwtAuthGuard` محافظت می‌شوند.
-- لغو رزرو با `WHERE user_id = ?` انجام می‌شود؛ کاربر دیگر حتی وجود رزرو را
-  نمی‌فهمد (`404`).
-- `ValidationPipe` با `whitelist` و `forbidNonWhitelisted` جلوی فیلدهای ناخواسته را می‌گیرد.
-- rate limit سراسری و سخت‌گیرانه‌تر روی `/auth/login`.
+- Passwords are bcrypt-hashed; emails are unique.
+- Reservation routes are protected by `JwtAuthGuard`.
+- Cancellation is scoped with `WHERE user_id = ?`; another user cannot even tell that the
+  reservation exists (`404`).
+- `ValidationPipe` with `whitelist` and `forbidNonWhitelisted` rejects unexpected fields.
+- Global rate limiting, with a stricter limit on `/auth/login`.
 
-## 🗃 مدل داده
+## 🗃 Data model
 
 ```text
 users(id, name, email UNIQUE, password_hash, created_at)
@@ -200,71 +203,79 @@ seats(id, event_id, row_index, row_label, col_index, col_label, status)
 
 reservations(id, user_id, event_id, attendee_name, status, created_at, cancelled_at)
 
-reservation_seats(id, reservation_id, seat_id)   -- تاریخچهٔ دائمی
+reservation_seats(id, reservation_id, seat_id)   -- permanent history
       UNIQUE(reservation_id, seat_id)
 
 idempotency_keys(id, user_id, key, request_hash, status_code, response_json)
       UNIQUE(user_id, key)
 ```
 
-وضعیت صندلی روی خودِ ردیف `seats` نگه داشته می‌شود تا `UPDATE` شرطی اتمیک باشد.
-`reservation_seats` مستقل از وضعیت فعلی صندلی است، بنابراین رزروهای لغوشده هم
-تاریخچه و صندلی‌هایشان را حفظ می‌کنند.
+Seat status lives on the `seats` row itself so the conditional `UPDATE` stays atomic.
+`reservation_seats` is independent of the current seat state, so cancelled reservations
+keep their seat history.
 
-## 🧪 تست‌ها
+## 🧪 Tests
 
 ```bash
-npm test          # واحد: رفتار صف نوشتن
-npm run test:e2e  # ۱۴ سناریوی end-to-end
+npm test          # unit: write-queue behavior
+npm run test:e2e  # 14 end-to-end scenarios
 ```
 
-سناریوهای مهم e2e:
+Key e2e scenarios:
 
-- رزرو بدون توکن → `401`
-- بازپخش همان `Idempotency-Key` → همان رزرو، بدون رکورد دوم
-- رزرو صندلیِ گرفته‌شده توسط کاربر دیگر → `409` همراه با نام صندلی
-- تلاش برای رزرو دو صندلی که یکی گرفته شده → هیچ‌کدام رزرو نمی‌شوند
-- لغو رزرو → آزادشدن صندلی‌ها + حفظ سابقه
-- لغو رزرو کاربر دیگر → `404`
-- ساخت رویداد توسط ادمین و تولید صحیح صندلی‌ها
-- ساخت رویداد توسط کاربر عادی → `403` و بدون توکن → `401`
-- رویداد گذشته در لیست کاربر نیست، ولی در پنل ادمین هست
-- رزرو و لغو رویداد شروع‌شده → `409`
-- **۲۰ درخواست هم‌زمان برای یک صندلی → دقیقاً یک برنده**
+- Booking without a token → `401`
+- Replaying the same `Idempotency-Key` → the same reservation, no duplicate
+- Booking a seat taken by another user → `409` with the seat labels
+- Booking two seats when one is taken → neither is booked
+- Cancelling → seats are freed and history is kept
+- Cancelling another user's reservation → `404`
+- Admin can create an event and the seats are generated correctly
+- Regular user creating an event → `403`; anonymous → `401`
+- Past events are absent from the user list but present in the admin panel
+- Booking or cancelling a started event → `409`
+- **20 concurrent requests for one seat → exactly one winner**
 
-## ⚖️ تصمیم‌ها و محدودیت‌ها
+## ⚖️ Trade-offs and limitations
 
-- **SQLite به‌جای Postgres:** نصب صفر، اجرای تک‌دستوری و مناسب دمو. در مقیاس بالا
-  نوشتن‌ها سریال می‌شوند؛ مسیر مهاجرت، جایگزینی `WriteQueue` با
-  `SELECT ... FOR UPDATE SKIP LOCKED` در Postgres است. منطق رزرو در
-  `ReservationsService` متمرکز است تا این جابه‌جایی ارزان باشد.
-- **نقش‌ها در JWT:** `role` هنگام ورود داخل توکن امضا می‌شود و `RolesGuard`
-  مسیرهای `/admin/*` را محافظت می‌کند. تغییر نقش کاربر تا انقضای توکن اعمال نمی‌شود.
-- **تقویم شمسی بدون وابستگی:** تبدیل تاریخ با تقویم فارسی داخلی مرورگر
-  (`Intl.DateTimeFormat` با `ca-persian`) انجام می‌شود؛ بنابراین کبیسه و طول ماه‌ها
-  همیشه با نمایش `fa-IR` هماهنگ است و کتابخانهٔ تقویم اضافه نشده.
-- **رویداد گذشته = مشتق از زمان:** عمداً ستون وضعیت و cron نداریم تا وضعیت هرگز
-  قدیمی نشود. تنها محدودیت، مقایسه با ساعت سرور است.
-- **ویرایش/حذف رویداد فعلاً وجود ندارد:** پنل ادمین فقط ساخت و مشاهده دارد.
-- **`synchronize: true`:** برای دمو کافی است؛ در production باید migration استفاده شود.
-- **توکن در localStorage:** ساده و قابل‌فهم؛ در production بهتر است refresh token در
-  کوکی `httpOnly` باشد.
-- **بدون صف انتظار/پرداخت واقعی:** این پروژه عمداً روی مسئلهٔ رزرو و هم‌زمانی متمرکز است.
+- **SQLite over Postgres:** zero setup, one-command run, and a good fit for a demo.
+  At higher write volume it serializes writes; the migration path is to replace the
+  `WriteQueue` with `SELECT ... FOR UPDATE SKIP LOCKED` in Postgres. Booking logic is
+  concentrated in `ReservationsService` to keep that swap cheap.
+- **Roles in the JWT:** `role` is signed into the token at login and `RolesGuard`
+  protects `/admin/*`. A role change does not apply until the token expires.
+- **Jalali calendar without a dependency:** date conversion uses the browser's built-in
+  Persian calendar (`Intl.DateTimeFormat` with `ca-persian`), so leap years and month
+  lengths always match `fa-IR` rendering and no calendar library is added.
+- **Past events are derived from time:** deliberately no status column or cron, so the
+  state is never stale. The only caveat is that it relies on the server clock.
+- **No event editing/deletion yet:** the admin panel can create and list events only.
+- **`synchronize: true`:** fine for the demo; production should use migrations.
+- **Token in localStorage:** simple and understandable; production should use a refresh
+  token in an `httpOnly` cookie.
+- **No real payment or waiting room:** the project deliberately focuses on booking
+  correctness and concurrency.
 
-### قدم‌های بعدی
+### Next steps
 
-- درگاه پرداخت واقعی + حالت `PENDING_PAYMENT`
-- پنل ادمین برای ساخت رویداد و سالن
-- refresh token و خروج از همهٔ دستگاه‌ها
-- مهاجرت به Postgres و اجرای load test با k6
-- WebSocket برای به‌روزرسانی زندهٔ نقشهٔ صندلی
+- Real payment gateway + a `PENDING_PAYMENT` state
+- Event editing/deletion and venue management
+- Refresh tokens and logout-all-devices
+- Postgres migration and a k6 load test
+- WebSocket updates for a live seat map
 
-## 💼 همین پروژه در رزومه
+## 💼 Resume highlights
 
-- «API رزرو صندلی با **صفر double-booking**؛ رزرو چندصندلی به‌صورت اتمیک و
-  all-or-nothing، تأییدشده با تست ۲۰ درخواست هم‌زمان که دقیقاً یک برنده دارد.»
-- «پنل ادمین با کنترل دسترسی نقش‌محور (RBAC) برای ساخت رویداد و تولید خودکار
-  صندلی‌ها؛ رویدادهای گذشته برای کاربران پنهان و برای ادمین قابل‌مشاهده‌اند.»
-- «endpointهای idempotent برای رزرو و لغو، مقاوم در برابر دابل‌کلیک و retry کلاینت.»
-- «احراز هویت JWT با رمز هش‌شده و بررسی مالکیت در لغو رزرو (جلوگیری از IDOR).»
-- «راه‌اندازی تک‌دستوری با SQLite و صفر سرویس خارجی؛ مستندسازی مسیر مهاجرت به Postgres.»
+- "Seat booking API with **zero double-booking**; multi-seat reservations are atomic and
+  all-or-nothing, verified by a 20-request concurrency test with exactly one winner."
+- "Role-based admin panel (RBAC) for creating events with automatically generated seats;
+  past events are hidden from users but visible to admins."
+- "Idempotent reservation and cancellation endpoints that survive double clicks and client
+  retries."
+- "JWT authentication with hashed passwords and ownership checks on cancellation
+  (IDOR-safe)."
+- "One-command local setup with SQLite and zero external services; documented migration
+  path to Postgres."
+
+---
+
+Built by [Armin Kosari](https://github.com/armin-kosary).
