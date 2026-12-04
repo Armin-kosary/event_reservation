@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Seatly — رزرو صندلی</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#/">
+          <span class="brand-mark">◆</span>
+          <span>Seatly</span>
+        </a>
+
+        <nav class="nav" id="nav" hidden>
+          <a href="#/" data-nav="events">رویدادها</a>
+          <a href="#/admin" data-nav="admin" id="admin-link" hidden>پنل مدیریت</a>
+          <a href="#/my" data-nav="my">رزروهای من</a>
+          <span class="user-chip" id="user-chip"></span>
+          <button class="btn btn-ghost" id="logout-btn" type="button">
+            خروج
+          </button>
+        </nav>
+
+        <div class="nav-guest" id="guest-actions">
+          <a class="btn btn-ghost" href="#/auth?mode=login">ورود</a>
+          <a class="btn btn-primary" href="#/auth?mode=register">ثبت‌نام</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" class="page"></main>
+
+    <footer class="footer">
+      ساخته‌شده با NestJS + SQLite · رزرو اتمیک، بدون رزرو تکراری
+    </footer>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
